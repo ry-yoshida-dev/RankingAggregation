@@ -1,0 +1,42 @@
+from collections.abc import Hashable
+from dataclasses import dataclass
+from typing import override
+
+import numpy as np
+from scipy import special
+
+from ..array_types import FloatArray
+from ..probabilistic_aggregator import ProbabilisticAggregator
+from ..profile import RankingProfile
+from ..strength_likelihood import StrengthLikelihood
+
+
+@dataclass(frozen=True)
+class BradleyTerryAggregator(ProbabilisticAggregator):
+    """
+    Bradley-Terry model: item i beats item j with probability s_i / (s_i + s_j).
+
+    Fits the strengths s to the pairwise preferences of the rankings, treating
+    every ordered pair in a ranking as an independent comparison; tied pairs are
+    left out. Suits data that is pairwise by nature, and gives strengths whose
+    ratios are odds of winning.
+    """
+
+    @override
+    def _build_likelihood[T: Hashable](self, profile: RankingProfile[T]) -> StrengthLikelihood:
+        preferences: FloatArray = profile.preferences
+        comparisons: FloatArray = preferences + preferences.T
+
+        def compute_log_normalizer(log_strengths: FloatArray) -> tuple[float, FloatArray]:
+            differences: FloatArray = log_strengths[:, np.newaxis] - log_strengths[np.newaxis, :]
+            pair_normalizers: FloatArray = np.logaddexp(
+                log_strengths[:, np.newaxis], log_strengths[np.newaxis, :]
+            )
+            # Each unordered pair appears twice in the symmetric comparisons.
+            log_normalizer: float = float(np.sum(comparisons * pair_normalizers)) / 2
+            expected_wins: FloatArray = np.sum(comparisons * special.expit(differences), axis=1)
+            return log_normalizer, expected_wins
+
+        return StrengthLikelihood(
+            wins=np.sum(preferences, axis=1), compute_log_normalizer=compute_log_normalizer
+        )
