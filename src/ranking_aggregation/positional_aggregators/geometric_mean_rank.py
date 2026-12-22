@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 
-from ..array_types import FloatArray
 from ..options import ScoreDirection
 from ..positional_aggregator import PositionalAggregator
 
@@ -23,5 +23,5 @@ class GeometricMeanRankAggregator(PositionalAggregator):
     direction = ScoreDirection.LOWER_IS_BETTER
 
     @override
-    def _score_positions(self, positions: FloatArray, weights: FloatArray) -> FloatArray:
+    def _score_positions(self, positions: Float64Array, weights: Float64Array) -> Float64Array:
         return np.exp(self._compute_weighted_mean(np.log(positions), weights))

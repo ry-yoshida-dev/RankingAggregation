@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 
-from ..array_types import FloatArray
 from ..options import ScoreDirection
 from ..pairwise_aggregator import PairwiseAggregator
 from ..parameter_validator import ParameterValidator
@@ -41,10 +41,10 @@ class CopelandAggregator(PairwiseAggregator):
             raise ValueError("tie_points must be in [0, 1]")
 
     @override
-    def _score_preferences(self, preferences: FloatArray, total_weight: float) -> FloatArray:
-        wins: FloatArray = np.sum(preferences > preferences.T, axis=1).astype(np.float64)
+    def _score_preferences(self, preferences: Float64Array, total_weight: float) -> Float64Array:
+        wins: Float64Array = np.sum(preferences > preferences.T, axis=1).astype(np.float64)
         # The diagonal ties each item with itself.
-        ties: FloatArray = (np.sum(np.equal(preferences, preferences.T), axis=1) - 1).astype(
+        ties: Float64Array = (np.sum(np.equal(preferences, preferences.T), axis=1) - 1).astype(
             np.float64
         )
         return wins + self.tie_points * ties

@@ -2,8 +2,9 @@ from abc import abstractmethod
 from collections.abc import Hashable
 from typing import override
 
+from array_type import Float64Array
+
 from .aggregator import RankingAggregator
-from .array_types import FloatArray
 from .profile import RankingProfile
 
 
@@ -16,17 +17,17 @@ class PairwiseAggregator(RankingAggregator):
     """
 
     @override
-    def _score[T: Hashable](self, profile: RankingProfile[T]) -> FloatArray:
+    def _score[T: Hashable](self, profile: RankingProfile[T]) -> Float64Array:
         return self._score_preferences(profile.preferences, profile.total_weight)
 
     @abstractmethod
-    def _score_preferences(self, preferences: FloatArray, total_weight: float) -> FloatArray:
+    def _score_preferences(self, preferences: Float64Array, total_weight: float) -> Float64Array:
         """
         Score each item from the pairwise preferences.
 
         Parameters
         ----------
-        preferences : FloatArray
+        preferences : Float64Array
             The square matrix whose entry (i, j) is the weight of the rankings that
             place item i strictly above item j.
         total_weight : float
@@ -34,6 +35,6 @@ class PairwiseAggregator(RankingAggregator):
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The score of each item with shape (n_items,).
         """

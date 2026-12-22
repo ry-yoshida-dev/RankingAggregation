@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import BoolArray, Float64Array, Int64Array
 
-from ..array_types import BoolArray, FloatArray, IntArray
 from ..options import DefeatStrength, ScoreDirection
 from ..pairwise_aggregator import PairwiseAggregator
 
@@ -31,12 +31,12 @@ class RankedPairsAggregator(PairwiseAggregator):
     direction = ScoreDirection.HIGHER_IS_BETTER
 
     @override
-    def _score_preferences(self, preferences: FloatArray, total_weight: float) -> FloatArray:
-        strengths: FloatArray = self.strength.compute(preferences)
-        winners: IntArray
-        losers: IntArray
+    def _score_preferences(self, preferences: Float64Array, total_weight: float) -> Float64Array:
+        strengths: Float64Array = self.strength.compute(preferences)
+        winners: Int64Array
+        losers: Int64Array
         winners, losers = np.nonzero(strengths > 0)
-        order: IntArray = np.lexsort(
+        order: Int64Array = np.lexsort(
             (losers, winners, preferences[losers, winners], -strengths[winners, losers])
         )
         # is_reachable[a, b]: a reaches b through locked-in defeats, or a is b.

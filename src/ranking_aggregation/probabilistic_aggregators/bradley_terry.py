@@ -3,9 +3,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import special
 
-from ..array_types import FloatArray
 from ..probabilistic_aggregator import ProbabilisticAggregator
 from ..profile import RankingProfile
 from ..strength_likelihood import StrengthLikelihood
@@ -24,17 +24,17 @@ class BradleyTerryAggregator(ProbabilisticAggregator):
 
     @override
     def _build_likelihood[T: Hashable](self, profile: RankingProfile[T]) -> StrengthLikelihood:
-        preferences: FloatArray = profile.preferences
-        comparisons: FloatArray = preferences + preferences.T
+        preferences: Float64Array = profile.preferences
+        comparisons: Float64Array = preferences + preferences.T
 
-        def compute_log_normalizer(log_strengths: FloatArray) -> tuple[float, FloatArray]:
-            differences: FloatArray = log_strengths[:, np.newaxis] - log_strengths[np.newaxis, :]
-            pair_normalizers: FloatArray = np.logaddexp(
+        def compute_log_normalizer(log_strengths: Float64Array) -> tuple[float, Float64Array]:
+            differences: Float64Array = log_strengths[:, np.newaxis] - log_strengths[np.newaxis, :]
+            pair_normalizers: Float64Array = np.logaddexp(
                 log_strengths[:, np.newaxis], log_strengths[np.newaxis, :]
             )
             # Each unordered pair appears twice in the symmetric comparisons.
             log_normalizer: float = float(np.sum(comparisons * pair_normalizers)) / 2
-            expected_wins: FloatArray = np.sum(comparisons * special.expit(differences), axis=1)
+            expected_wins: Float64Array = np.sum(comparisons * special.expit(differences), axis=1)
             return log_normalizer, expected_wins
 
         return StrengthLikelihood(

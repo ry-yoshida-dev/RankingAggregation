@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import BoolArray, Float64Array, Int64Array
 
-from ..array_types import BoolArray, FloatArray, IntArray
 from ..options import ScoreDirection
 from ..positional_aggregator import PositionalAggregator
 
@@ -23,18 +23,18 @@ class MedianRankAggregator(PositionalAggregator):
     direction = ScoreDirection.LOWER_IS_BETTER
 
     @override
-    def _score_positions(self, positions: FloatArray, weights: FloatArray) -> FloatArray:
+    def _score_positions(self, positions: Float64Array, weights: Float64Array) -> Float64Array:
         is_missing: BoolArray = np.isnan(positions)
         # Missing positions sort last with no weight, so they never reach the median.
-        order: IntArray = np.argsort(np.where(is_missing, np.inf, positions), axis=0)
-        sorted_positions: FloatArray = np.take_along_axis(positions, order, axis=0)
-        sorted_weights: FloatArray = np.take_along_axis(
+        order: Int64Array = np.argsort(np.where(is_missing, np.inf, positions), axis=0)
+        sorted_positions: Float64Array = np.take_along_axis(positions, order, axis=0)
+        sorted_weights: Float64Array = np.take_along_axis(
             np.where(is_missing, 0.0, weights[:, np.newaxis]), order, axis=0
         )
-        cumulative: FloatArray = np.cumsum(sorted_weights, axis=0)
-        half: FloatArray = cumulative[-1] / 2
-        slack: FloatArray = cumulative[-1] * 1e-12
-        lower: IntArray = np.argmax(cumulative >= half - slack, axis=0)
-        upper: IntArray = np.argmax(cumulative > half + slack, axis=0)
-        columns: IntArray = np.arange(positions.shape[1], dtype=np.int64)
+        cumulative: Float64Array = np.cumsum(sorted_weights, axis=0)
+        half: Float64Array = cumulative[-1] / 2
+        slack: Float64Array = cumulative[-1] * 1e-12
+        lower: Int64Array = np.argmax(cumulative >= half - slack, axis=0)
+        upper: Int64Array = np.argmax(cumulative > half + slack, axis=0)
+        columns: Int64Array = np.arange(positions.shape[1], dtype=np.int64)
         return (sorted_positions[lower, columns] + sorted_positions[upper, columns]) / 2

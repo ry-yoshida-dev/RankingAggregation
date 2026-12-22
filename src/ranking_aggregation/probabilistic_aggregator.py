@@ -5,11 +5,11 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import optimize
 from scipy.optimize import OptimizeResult
 
 from .aggregator import RankingAggregator
-from .array_types import FloatArray
 from .options import ScoreDirection
 from .parameter_validator import ParameterValidator
 from .profile import RankingProfile
@@ -69,23 +69,23 @@ class ProbabilisticAggregator(RankingAggregator):
             raise ValueError("tolerance must be greater than 0")
 
     @override
-    def _score[T: Hashable](self, profile: RankingProfile[T]) -> FloatArray:
+    def _score[T: Hashable](self, profile: RankingProfile[T]) -> Float64Array:
         likelihood: StrengthLikelihood = self._build_likelihood(profile)
-        initial: FloatArray = np.zeros(len(profile.items), dtype=np.float64)
-        expected_wins: FloatArray = likelihood.compute_log_normalizer(initial)[1]
+        initial: Float64Array = np.zeros(len(profile.items), dtype=np.float64)
+        expected_wins: Float64Array = likelihood.compute_log_normalizer(initial)[1]
         if self.prior_count == 0 and (np.sum(likelihood.wins) == 0 or np.any(expected_wins == 0)):
             raise ValueError(
                 "the maximum likelihood estimate needs a won choice and a comparison of every item; set prior_count > 0"
             )
         # Scaling by the total wins makes the tolerance relative to the amount of data.
         scale: float = float(np.sum(likelihood.wins)) + self.prior_count * initial.size
-        observed: FloatArray = likelihood.wins + self.prior_count
+        observed: Float64Array = likelihood.wins + self.prior_count
 
-        def compute_loss(log_strengths: FloatArray) -> tuple[float, FloatArray]:
+        def compute_loss(log_strengths: Float64Array) -> tuple[float, Float64Array]:
             log_normalizer: float
-            gradient: FloatArray
+            gradient: Float64Array
             log_normalizer, gradient = likelihood.compute_log_normalizer(log_strengths)
-            prior_mass: FloatArray = self.prior_count * np.exp(log_strengths)
+            prior_mass: Float64Array = self.prior_count * np.exp(log_strengths)
             log_posterior: float = (
                 float(observed @ log_strengths) - log_normalizer - float(np.sum(prior_mass))
             )
@@ -108,8 +108,8 @@ class ProbabilisticAggregator(RankingAggregator):
                 RuntimeWarning,
                 stacklevel=3,
             )
-        log_strengths: FloatArray = np.asarray(result.x, dtype=np.float64)
-        strengths: FloatArray = np.exp(log_strengths - np.max(log_strengths))
+        log_strengths: Float64Array = np.asarray(result.x, dtype=np.float64)
+        strengths: Float64Array = np.exp(log_strengths - np.max(log_strengths))
         return strengths / np.sum(strengths)
 
     @abstractmethod

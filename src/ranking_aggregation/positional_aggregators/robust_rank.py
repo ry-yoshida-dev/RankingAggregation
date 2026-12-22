@@ -2,9 +2,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import BoolArray, Float64Array, Int64Array
 from scipy import stats
 
-from ..array_types import BoolArray, FloatArray, IntArray
 from ..options import ScoreDirection
 from ..positional_aggregator import PositionalAggregator
 
@@ -35,15 +35,15 @@ class RobustRankAggregator(PositionalAggregator):
     direction = ScoreDirection.LOWER_IS_BETTER
 
     @override
-    def _score_positions(self, positions: FloatArray, weights: FloatArray) -> FloatArray:
+    def _score_positions(self, positions: Float64Array, weights: Float64Array) -> Float64Array:
         if np.any(weights != weights[0]):
             raise ValueError("RobustRankAggregator does not support unequal weights")
-        num_placed: FloatArray = np.sum(~np.isnan(positions), axis=1).astype(np.float64)
-        normalized: FloatArray = np.sort(positions / num_placed[:, np.newaxis], axis=0)
-        num_rankings: IntArray = np.sum(~np.isnan(positions), axis=0)
-        orders: IntArray = np.arange(1, positions.shape[0] + 1, dtype=np.int64)[:, np.newaxis]
+        num_placed: Float64Array = np.sum(~np.isnan(positions), axis=1).astype(np.float64)
+        normalized: Float64Array = np.sort(positions / num_placed[:, np.newaxis], axis=0)
+        num_rankings: Int64Array = np.sum(~np.isnan(positions), axis=0)
+        orders: Int64Array = np.arange(1, positions.shape[0] + 1, dtype=np.int64)[:, np.newaxis]
         is_valid: BoolArray = orders <= num_rankings[np.newaxis, :]
-        probabilities: FloatArray = np.asarray(
+        probabilities: Float64Array = np.asarray(
             stats.beta.cdf(
                 np.where(is_valid, normalized, 0.0),
                 orders,

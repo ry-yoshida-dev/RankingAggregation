@@ -2,9 +2,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import BoolArray, Float64Array, Int64Array
 from scipy.optimize import linear_sum_assignment
 
-from ..array_types import BoolArray, FloatArray, IntArray
 from ..options import ScoreDirection
 from ..positional_aggregator import PositionalAggregator
 
@@ -27,20 +27,20 @@ class FootruleAggregator(PositionalAggregator):
     direction = ScoreDirection.LOWER_IS_BETTER
 
     @override
-    def _score_positions(self, positions: FloatArray, weights: FloatArray) -> FloatArray:
+    def _score_positions(self, positions: Float64Array, weights: Float64Array) -> Float64Array:
         num_items: int = positions.shape[1]
-        places: FloatArray = np.arange(1, num_items + 1, dtype=np.float64)
-        costs: FloatArray = np.zeros((num_items, num_items), dtype=np.float64)
+        places: Float64Array = np.arange(1, num_items + 1, dtype=np.float64)
+        costs: Float64Array = np.zeros((num_items, num_items), dtype=np.float64)
         # One ranking at a time bounds memory at n_items squared.
         for row, weight in zip(positions, weights, strict=True):
             is_placed: BoolArray = ~np.isnan(row)
-            fractions: FloatArray = row[is_placed] / np.sum(is_placed)
+            fractions: Float64Array = row[is_placed] / np.sum(is_placed)
             costs[is_placed] += weight * np.abs(
                 fractions[:, np.newaxis] - places[np.newaxis, :] / num_items
             )
-        items: IntArray
-        assigned: IntArray
+        items: Int64Array
+        assigned: Int64Array
         items, assigned = linear_sum_assignment(costs)
-        scores: FloatArray = np.empty(num_items, dtype=np.float64)
+        scores: Float64Array = np.empty(num_items, dtype=np.float64)
         scores[items] = places[assigned]
         return scores

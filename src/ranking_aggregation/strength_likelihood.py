@@ -1,7 +1,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from .array_types import FloatArray
+from array_type import Float64Array
 
 
 @dataclass(frozen=True)
@@ -16,12 +16,12 @@ class StrengthLikelihood:
 
     Attributes
     ----------
-    wins : FloatArray
+    wins : Float64Array
         The weighted number of choices each item won, with shape (n_items,).
-    compute_log_normalizer : Callable[[FloatArray], tuple[float, FloatArray]]
+    compute_log_normalizer : Callable[[Float64Array], tuple[float, Float64Array]]
         Maps log-strengths to the log normalizer and its gradient, which is the
         expected number of wins of each item.
     """
 
-    wins: FloatArray
-    compute_log_normalizer: Callable[[FloatArray], tuple[float, FloatArray]]
+    wins: Float64Array
+    compute_log_normalizer: Callable[[Float64Array], tuple[float, Float64Array]]

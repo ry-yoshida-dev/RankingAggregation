@@ -1,8 +1,7 @@
 from enum import Enum
 
 import numpy as np
-
-from .array_types import BoolArray, FloatArray
+from array_type import BoolArray, Float64Array
 
 
 class RankingDistance(Enum):
@@ -25,21 +24,21 @@ class RankingDistance(Enum):
     KENDALL_TAU = "kendall_tau"
     SPEARMAN_FOOTRULE = "spearman_footrule"
 
-    def compute(self, positions: FloatArray, reference: FloatArray) -> FloatArray:
+    def compute(self, positions: Float64Array, reference: Float64Array) -> Float64Array:
         """
         Compute the distance from each ranking to a reference ranking.
 
         Parameters
         ----------
-        positions : FloatArray
+        positions : Float64Array
             The positions with shape (n_rankings, n_items); NaN marks an item that
             a ranking does not place.
-        reference : FloatArray
+        reference : Float64Array
             The positions of the reference ranking with shape (n_items,).
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The distance of each ranking with shape (n_rankings,).
 
         Raises
@@ -58,12 +57,12 @@ class RankingDistance(Enum):
                 return np.nansum(np.abs(positions - reference), axis=1)
 
     @staticmethod
-    def _compute_kendall_tau(positions: FloatArray, reference: FloatArray) -> FloatArray:
-        reference_signs: FloatArray = np.sign(reference[:, np.newaxis] - reference[np.newaxis, :])
-        distances: FloatArray = np.zeros(positions.shape[0], dtype=np.float64)
+    def _compute_kendall_tau(positions: Float64Array, reference: Float64Array) -> Float64Array:
+        reference_signs: Float64Array = np.sign(reference[:, np.newaxis] - reference[np.newaxis, :])
+        distances: Float64Array = np.zeros(positions.shape[0], dtype=np.float64)
         # One ranking at a time bounds memory at n_items squared.
         for index, row in enumerate(positions):
-            signs: FloatArray = np.sign(row[:, np.newaxis] - row[np.newaxis, :])
+            signs: Float64Array = np.sign(row[:, np.newaxis] - row[np.newaxis, :])
             is_valid: BoolArray = ~np.isnan(signs) & ~np.isnan(reference_signs)
             is_discordant: BoolArray = is_valid & (signs * reference_signs < 0)
             is_half_tied: BoolArray = is_valid & ((signs == 0) != (reference_signs == 0))

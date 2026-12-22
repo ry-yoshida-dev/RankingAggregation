@@ -2,9 +2,9 @@ from collections.abc import Hashable, Sequence
 from functools import cached_property
 
 import numpy as np
+from array_type import BoolArray, Float64Array
 from numpy.typing import ArrayLike, NDArray
 
-from .array_types import BoolArray, FloatArray
 from .options import MissingItems
 from .ranking import Ranking
 from .ranking_distance import RankingDistance
@@ -64,12 +64,12 @@ class RankingProfile[T: Hashable]:
         self._rankings: tuple[Ranking[T], ...] = tuple(rankings)
         self._items: tuple[T, ...] = resolved_items
         self._indices: dict[T, int] = {item: index for index, item in enumerate(resolved_items)}
-        self._weights: FloatArray = self._validate_weights(weights, len(rankings))
+        self._weights: Float64Array = self._validate_weights(weights, len(rankings))
         self._missing_items: MissingItems = missing_items
-        rows: list[tuple[FloatArray, BoolArray]] = [
+        rows: list[tuple[Float64Array, BoolArray]] = [
             self._locate(ranking) for ranking in self._rankings
         ]
-        self._positions: FloatArray = np.vstack([positions for positions, _ in rows])
+        self._positions: Float64Array = np.vstack([positions for positions, _ in rows])
         self._is_ranked: BoolArray = np.vstack([is_ranked for _, is_ranked in rows])
         for array in (self._weights, self._positions, self._is_ranked):
             array.setflags(write=False)
@@ -139,13 +139,13 @@ class RankingProfile[T: Hashable]:
         return self._items
 
     @property
-    def weights(self) -> FloatArray:
+    def weights(self) -> Float64Array:
         """
         Get the weight of each ranking.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The read-only weights with shape (n_rankings,).
         """
         return self._weights
@@ -175,13 +175,13 @@ class RankingProfile[T: Hashable]:
         return self._missing_items
 
     @property
-    def positions(self) -> FloatArray:
+    def positions(self) -> Float64Array:
         """
         Get the position of each item in each ranking.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The read-only positions with shape (n_rankings, n_items). Missing items
             share the positions below the ranked ones with `MissingItems.BOTTOM`,
             and are NaN with `MissingItems.IGNORED`.
@@ -201,25 +201,25 @@ class RankingProfile[T: Hashable]:
         return self._is_ranked
 
     @cached_property
-    def preferences(self) -> FloatArray:
+    def preferences(self) -> Float64Array:
         """
         Get the weight of the rankings that prefer one item to another.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The read-only square matrix whose entry (i, j) is the total weight of
             the rankings that place item i strictly above item j.
         """
         num_items: int = len(self._items)
-        preferences: FloatArray = np.zeros((num_items, num_items), dtype=np.float64)
+        preferences: Float64Array = np.zeros((num_items, num_items), dtype=np.float64)
         # One ranking at a time bounds memory at n_items squared.
         for positions, weight in zip(self._positions, self._weights, strict=True):
             preferences += weight * (positions[:, np.newaxis] < positions[np.newaxis, :])
         preferences.setflags(write=False)
         return preferences
 
-    def compute_distances(self, ranking: Ranking[T], distance: RankingDistance) -> FloatArray:
+    def compute_distances(self, ranking: Ranking[T], distance: RankingDistance) -> Float64Array:
         """
         Measure how far a ranking, such as an aggregated one, is from each ranking.
 
@@ -233,7 +233,7 @@ class RankingProfile[T: Hashable]:
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The distance to each ranking, with shape (n_rankings,). Weighting by
             `weights` and summing gives the total disagreement with the profile.
 
@@ -245,12 +245,12 @@ class RankingProfile[T: Hashable]:
         reference, _ = self._locate(ranking)
         return distance.compute(self._positions, reference)
 
-    def _locate(self, ranking: Ranking[T]) -> tuple[FloatArray, BoolArray]:
+    def _locate(self, ranking: Ranking[T]) -> tuple[Float64Array, BoolArray]:
         unknown: list[T] = [item for item in ranking.items if item not in self._indices]
         if len(unknown) > 0:
             raise ValueError(f"items {unknown!r} are not among the profile items")
         num_items: int = len(self._items)
-        positions: FloatArray = np.full(num_items, np.nan, dtype=np.float64)
+        positions: Float64Array = np.full(num_items, np.nan, dtype=np.float64)
         is_ranked: BoolArray = np.zeros(num_items, dtype=np.bool_)
         start: int = 1
         for group in ranking.groups:
@@ -275,7 +275,7 @@ class RankingProfile[T: Hashable]:
         return resolved
 
     @staticmethod
-    def _validate_weights(weights: ArrayLike | None, num_rankings: int) -> FloatArray:
+    def _validate_weights(weights: ArrayLike | None, num_rankings: int) -> Float64Array:
         if weights is None:
             return np.ones(num_rankings, dtype=np.float64)
         array: NDArray[np.generic] = np.asarray(weights)
@@ -285,7 +285,7 @@ class RankingProfile[T: Hashable]:
             raise ValueError(
                 f"weights must have shape ({num_rankings},) to match the rankings, got {array.shape}"
             )
-        values: FloatArray = array.astype(np.float64)
+        values: Float64Array = array.astype(np.float64)
         if not np.all(np.isfinite(values) & (values > 0)):
             raise ValueError("weights must be positive and finite")
         return values

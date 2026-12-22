@@ -2,8 +2,8 @@ from collections.abc import Hashable, Mapping, Sequence
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import Float64Array, Int64Array
 
-from .array_types import FloatArray, IntArray
 from .options import ScoreDirection
 
 
@@ -85,10 +85,10 @@ class Ranking[T: Hashable]:
             If there are no scores, or a score is NaN.
         """
         items: list[U] = list(scores)
-        values: FloatArray = np.array([scores[item] for item in items], dtype=np.float64)
+        values: Float64Array = np.array([scores[item] for item in items], dtype=np.float64)
         if np.any(np.isnan(values)):
             raise ValueError("scores must not be NaN")
-        order: IntArray = direction.order(values)
+        order: Int64Array = direction.order(values)
         groups: list[list[U]] = []
         previous: float | None = None
         indices: list[int] = order.tolist()

@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 
-from ..array_types import FloatArray
 from ..options import DefeatStrength, ScoreDirection
 from ..pairwise_aggregator import PairwiseAggregator
 
@@ -31,8 +31,8 @@ class SchulzeAggregator(PairwiseAggregator):
     direction = ScoreDirection.HIGHER_IS_BETTER
 
     @override
-    def _score_preferences(self, preferences: FloatArray, total_weight: float) -> FloatArray:
-        paths: FloatArray = self.strength.compute(preferences)
+    def _score_preferences(self, preferences: Float64Array, total_weight: float) -> Float64Array:
+        paths: Float64Array = self.strength.compute(preferences)
         # Floyd-Warshall for widest paths: allow each item in turn as an intermediate.
         for intermediate in range(paths.shape[0]):
             paths = np.maximum(

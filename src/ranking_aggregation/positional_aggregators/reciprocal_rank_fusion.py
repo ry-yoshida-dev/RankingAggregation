@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 
-from ..array_types import FloatArray
 from ..options import ScoreDirection
 from ..parameter_validator import ParameterValidator
 from ..positional_aggregator import PositionalAggregator
@@ -43,5 +43,5 @@ class ReciprocalRankFusionAggregator(PositionalAggregator):
             raise ValueError("offset must not be negative")
 
     @override
-    def _score_positions(self, positions: FloatArray, weights: FloatArray) -> FloatArray:
+    def _score_positions(self, positions: Float64Array, weights: Float64Array) -> Float64Array:
         return np.nansum(weights[:, np.newaxis] / (self.offset + positions), axis=0)

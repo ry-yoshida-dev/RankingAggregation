@@ -1,8 +1,7 @@
 from enum import Enum
 
 import numpy as np
-
-from ..array_types import BoolArray, FloatArray
+from array_type import BoolArray, Float64Array
 
 
 class MarkovChainTransition(Enum):
@@ -29,13 +28,13 @@ class MarkovChainTransition(Enum):
     MAJORITY = "majority"
     RANK_CENTRALITY = "rank_centrality"
 
-    def compute_moves(self, preferences: FloatArray, total_weight: float) -> FloatArray:
+    def compute_moves(self, preferences: Float64Array, total_weight: float) -> Float64Array:
         """
         Compute the probabilities of moving from one item to another.
 
         Parameters
         ----------
-        preferences : FloatArray
+        preferences : Float64Array
             The square matrix whose entry (i, j) is the weight of the rankings that
             prefer item i to item j.
         total_weight : float
@@ -43,21 +42,21 @@ class MarkovChainTransition(Enum):
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The square matrix whose entry (i, j) is the probability of moving from
             item i to item j, with a zero diagonal; each row sums to at most 1.
         """
         num_items: int = preferences.shape[0]
-        moves: FloatArray
+        moves: Float64Array
         match self:
             case MarkovChainTransition.PROPORTIONAL:
                 moves = preferences.T / (num_items * total_weight)
             case MarkovChainTransition.MAJORITY:
                 moves = (preferences < preferences.T).astype(np.float64) / num_items
             case MarkovChainTransition.RANK_CENTRALITY:
-                comparisons: FloatArray = preferences + preferences.T
+                comparisons: Float64Array = preferences + preferences.T
                 is_compared: BoolArray = comparisons > 0
-                win_shares: FloatArray = np.divide(
+                win_shares: Float64Array = np.divide(
                     preferences.T,
                     comparisons,
                     out=np.zeros_like(comparisons),

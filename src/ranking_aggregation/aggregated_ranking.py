@@ -3,8 +3,8 @@ from dataclasses import dataclass
 from functools import cached_property
 
 import numpy as np
+from array_type import Float64Array, Int64Array
 
-from .array_types import FloatArray, IntArray
 from .options import ScoreDirection
 from .parameter_validator import ParameterValidator
 from .ranking import Ranking
@@ -20,7 +20,7 @@ class AggregatedRanking[T: Hashable]:
     ----------
     items : tuple[T, ...]
         The items from best to worst.
-    scores : FloatArray
+    scores : Float64Array
         The read-only score of each item, aligned with items.
     measure : str
         What the scores quantify, such as "Borda points".
@@ -35,13 +35,13 @@ class AggregatedRanking[T: Hashable]:
     """
 
     items: tuple[T, ...]
-    scores: FloatArray
+    scores: Float64Array
     measure: str
     direction: ScoreDirection
 
     def __post_init__(self) -> None:
         items: tuple[T, ...] = tuple(self.items)
-        scores: FloatArray = np.array(self.scores, dtype=np.float64)
+        scores: Float64Array = np.array(self.scores, dtype=np.float64)
         if len(set(items)) != len(items):
             raise ValueError("items must not repeat")
         if scores.shape != (len(items),):
@@ -59,7 +59,7 @@ class AggregatedRanking[T: Hashable]:
     @staticmethod
     def from_scores[U: Hashable](
         items: Sequence[U],
-        scores: FloatArray,
+        scores: Float64Array,
         measure: str,
         direction: ScoreDirection,
     ) -> "AggregatedRanking[U]":
@@ -70,7 +70,7 @@ class AggregatedRanking[T: Hashable]:
         ----------
         items : Sequence[U]
             The distinct items in any order.
-        scores : FloatArray
+        scores : Float64Array
             The score of each item, aligned with items.
         measure : str
             What the scores quantify.
@@ -87,12 +87,12 @@ class AggregatedRanking[T: Hashable]:
         ValueError
             If the items repeat, or the scores are not finite and aligned with them.
         """
-        values: FloatArray = np.asarray(scores, dtype=np.float64)
+        values: Float64Array = np.asarray(scores, dtype=np.float64)
         if values.shape != (len(items),):
             raise ValueError(
                 f"scores must have shape ({len(items)},) to match the items, got {values.shape}"
             )
-        order: IntArray = direction.order(values)
+        order: Int64Array = direction.order(values)
         indices: list[int] = order.tolist()
         return AggregatedRanking(
             items=tuple(items[index] for index in indices),

@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 
-from ..array_types import FloatArray
 from ..options import ScoreDirection
 from ..positional_aggregator import PositionalAggregator
 
@@ -23,7 +23,7 @@ class BordaAggregator(PositionalAggregator):
     direction = ScoreDirection.HIGHER_IS_BETTER
 
     @override
-    def _score_positions(self, positions: FloatArray, weights: FloatArray) -> FloatArray:
-        num_placed: FloatArray = np.sum(~np.isnan(positions), axis=1).astype(np.float64)
-        points: FloatArray = num_placed[:, np.newaxis] - positions
+    def _score_positions(self, positions: Float64Array, weights: Float64Array) -> Float64Array:
+        num_placed: Float64Array = np.sum(~np.isnan(positions), axis=1).astype(np.float64)
+        points: Float64Array = num_placed[:, np.newaxis] - positions
         return np.nansum(weights[:, np.newaxis] * points, axis=0)

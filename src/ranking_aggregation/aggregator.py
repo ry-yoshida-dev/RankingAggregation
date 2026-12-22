@@ -2,8 +2,9 @@ from abc import ABC, abstractmethod
 from collections.abc import Hashable
 from typing import ClassVar
 
+from array_type import Float64Array
+
 from .aggregated_ranking import AggregatedRanking
-from .array_types import FloatArray
 from .options import ScoreDirection
 from .profile import RankingProfile
 
@@ -48,7 +49,7 @@ class RankingAggregator(ABC):
         )
 
     @abstractmethod
-    def _score[T: Hashable](self, profile: RankingProfile[T]) -> FloatArray:
+    def _score[T: Hashable](self, profile: RankingProfile[T]) -> Float64Array:
         """
         Score each item of a profile.
 
@@ -59,6 +60,6 @@ class RankingAggregator(ABC):
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The score of each item, in the order of the profile items.
         """

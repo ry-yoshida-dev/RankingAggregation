@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 
-from ..array_types import FloatArray
 from ..options import MarkovChainTransition, ScoreDirection
 from ..pairwise_aggregator import PairwiseAggregator
 from ..parameter_validator import ParameterValidator
@@ -50,16 +50,16 @@ class MarkovChainAggregator(PairwiseAggregator):
             raise ValueError("damping must be in (0, 1]")
 
     @override
-    def _score_preferences(self, preferences: FloatArray, total_weight: float) -> FloatArray:
+    def _score_preferences(self, preferences: Float64Array, total_weight: float) -> Float64Array:
         num_items: int = preferences.shape[0]
-        moves: FloatArray = self.transition.compute_moves(preferences, total_weight)
-        transitions: FloatArray = moves + np.diag(1.0 - np.sum(moves, axis=1))
-        chain: FloatArray = self.damping * transitions + (1.0 - self.damping) / num_items
+        moves: Float64Array = self.transition.compute_moves(preferences, total_weight)
+        transitions: Float64Array = moves + np.diag(1.0 - np.sum(moves, axis=1))
+        chain: Float64Array = self.damping * transitions + (1.0 - self.damping) / num_items
         # Solve pi (I - chain) = 0 with one equation replaced by sum(pi) = 1.
-        system: FloatArray = (np.eye(num_items) - chain).T
+        system: Float64Array = (np.eye(num_items) - chain).T
         system[-1] = 1.0
         if np.linalg.matrix_rank(system) < num_items:
             raise ValueError("the stationary distribution is not unique; lower damping below 1")
-        target: FloatArray = np.zeros(num_items, dtype=np.float64)
+        target: Float64Array = np.zeros(num_items, dtype=np.float64)
         target[-1] = 1.0
         return np.clip(np.linalg.solve(system, target), 0.0, None)

@@ -1,8 +1,7 @@
 from enum import Enum
 
 import numpy as np
-
-from ..array_types import BoolArray, FloatArray
+from array_type import BoolArray, Float64Array
 
 
 class DefeatStrength(Enum):
@@ -20,19 +19,19 @@ class DefeatStrength(Enum):
     WINNING_VOTES = "winning_votes"
     MARGIN = "margin"
 
-    def compute(self, preferences: FloatArray) -> FloatArray:
+    def compute(self, preferences: Float64Array) -> Float64Array:
         """
         Compute the strength of every defeat.
 
         Parameters
         ----------
-        preferences : FloatArray
+        preferences : Float64Array
             The square matrix whose entry (i, j) is the weight of the rankings that
             prefer item i to item j.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The square matrix whose entry (i, j) is the strength by which item i
             defeats item j, and 0 where it does not.
         """
