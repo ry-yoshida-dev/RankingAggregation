@@ -6,11 +6,12 @@ from array_type import Float64Array
 from parameter_validator import ParameterValidator
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PairwiseAggregator
 
 
 @dataclass(frozen=True)
-class CopelandAggregator(PairwiseAggregator):
+class CopelandAggregator(PairwiseAggregator, method=AggregationMethod.COPELAND):
     """
     Copeland's method: the number of other items that an item beats by majority.
 

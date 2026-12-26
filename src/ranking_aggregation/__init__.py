@@ -1,4 +1,6 @@
 from .aggregators import (
+    AggregationMethod,
+    AggregationMethodConfig,
     BordaAggregator,
     BradleyTerryAggregator,
     CopelandAggregator,
@@ -31,6 +33,8 @@ from .rankings import (
 
 __all__ = [
     "AggregatedRanking",
+    "AggregationMethod",
+    "AggregationMethodConfig",
     "BordaAggregator",
     "BradleyTerryAggregator",
     "CopelandAggregator",

@@ -1,0 +1,4 @@
+method: MarkovChain
+parameters:
+  transition: majority
+  damping: 0.85

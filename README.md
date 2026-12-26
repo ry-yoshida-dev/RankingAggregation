@@ -71,3 +71,15 @@ for aggregator in (BordaAggregator(), SchulzeAggregator(), KemenyAggregator()):
     distances = profile.compute_distances(consensus, RankingDistance.KENDALL_TAU)
     print(aggregator, distances @ profile.weights)
 ```
+
+Build an aggregator for the profile above from a config section, such as one copied from the presets in [config/](src/ranking_aggregation/config/README.md):
+
+```python
+from dataclass_initializer import DataclassInitializer
+from ranking_aggregation import AggregationMethodConfig
+
+config = DataclassInitializer.build(
+    AggregationMethodConfig, {"method": "Schulze", "parameters": {"strength": "margin"}}
+)
+print(config.build_aggregator().aggregate(profile).items)
+```

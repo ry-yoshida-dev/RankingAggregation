@@ -6,12 +6,13 @@ from array_type import Float64Array
 from parameter_validator import ParameterValidator
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PairwiseAggregator
 from ..defeat_strength import DefeatStrength
 
 
 @dataclass(frozen=True)
-class SchulzeAggregator(PairwiseAggregator):
+class SchulzeAggregator(PairwiseAggregator, method=AggregationMethod.SCHULZE):
     """
     Schulze's method: majority defeats resolved through the strongest paths.
 

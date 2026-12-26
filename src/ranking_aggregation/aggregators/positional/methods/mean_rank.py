@@ -4,11 +4,12 @@ from typing import override
 from array_type import Float64Array
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PositionalAggregator
 
 
 @dataclass(frozen=True)
-class MeanRankAggregator(PositionalAggregator):
+class MeanRankAggregator(PositionalAggregator, method=AggregationMethod.MEAN_RANK):
     """
     Weighted mean of the positions of each item, over the rankings that place it.
 

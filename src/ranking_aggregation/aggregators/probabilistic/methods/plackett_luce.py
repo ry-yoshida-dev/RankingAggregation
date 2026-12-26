@@ -6,12 +6,13 @@ import numpy as np
 from array_type import BoolArray, Float64Array, Int64Array
 
 from ....rankings import RankingProfile
+from ...method import AggregationMethod
 from ..aggregator import ProbabilisticAggregator
 from ..strength_likelihood import StrengthLikelihood
 
 
 @dataclass(frozen=True)
-class PlackettLuceAggregator(ProbabilisticAggregator):
+class PlackettLuceAggregator(ProbabilisticAggregator, method=AggregationMethod.PLACKETT_LUCE):
     """
     Plackett-Luce model: a ranking picks items best first, in proportion to strength.
 

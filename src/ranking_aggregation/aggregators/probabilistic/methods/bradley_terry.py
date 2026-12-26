@@ -7,12 +7,13 @@ from array_type import Float64Array
 from scipy import special
 
 from ....rankings import RankingProfile
+from ...method import AggregationMethod
 from ..aggregator import ProbabilisticAggregator
 from ..strength_likelihood import StrengthLikelihood
 
 
 @dataclass(frozen=True)
-class BradleyTerryAggregator(ProbabilisticAggregator):
+class BradleyTerryAggregator(ProbabilisticAggregator, method=AggregationMethod.BRADLEY_TERRY):
     """
     Bradley-Terry model: item i beats item j with probability s_i / (s_i + s_j).
 

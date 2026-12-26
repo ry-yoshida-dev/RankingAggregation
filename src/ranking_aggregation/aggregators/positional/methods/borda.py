@@ -5,11 +5,12 @@ import numpy as np
 from array_type import Float64Array
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PositionalAggregator
 
 
 @dataclass(frozen=True)
-class BordaAggregator(PositionalAggregator):
+class BordaAggregator(PositionalAggregator, method=AggregationMethod.BORDA):
     """
     Borda count: the weighted sum of the points that each ranking gives an item.
 

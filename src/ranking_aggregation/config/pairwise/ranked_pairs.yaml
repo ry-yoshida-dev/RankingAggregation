@@ -1,0 +1,3 @@
+method: RankedPairs
+parameters:
+  strength: winning_votes

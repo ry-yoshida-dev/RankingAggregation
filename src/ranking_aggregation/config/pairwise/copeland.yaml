@@ -1,0 +1,3 @@
+method: Copeland
+parameters:
+  tie_points: 0.5

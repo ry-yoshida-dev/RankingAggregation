@@ -6,12 +6,13 @@ from array_type import BoolArray, Float64Array, Int64Array
 from parameter_validator import ParameterValidator
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PairwiseAggregator
 from ..defeat_strength import DefeatStrength
 
 
 @dataclass(frozen=True)
-class RankedPairsAggregator(PairwiseAggregator):
+class RankedPairsAggregator(PairwiseAggregator, method=AggregationMethod.RANKED_PAIRS):
     """
     Ranked pairs (Tideman's method): lock in majority defeats, strongest first.
 

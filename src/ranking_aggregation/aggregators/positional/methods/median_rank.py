@@ -5,11 +5,12 @@ import numpy as np
 from array_type import BoolArray, Float64Array, Int64Array
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PositionalAggregator
 
 
 @dataclass(frozen=True)
-class MedianRankAggregator(PositionalAggregator):
+class MedianRankAggregator(PositionalAggregator, method=AggregationMethod.MEDIAN_RANK):
     """
     Weighted median of the positions of each item, over the rankings that place it.
 

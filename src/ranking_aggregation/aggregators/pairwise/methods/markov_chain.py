@@ -6,12 +6,13 @@ from array_type import Float64Array
 from parameter_validator import ParameterValidator
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PairwiseAggregator
 from ..markov_chain_transition import MarkovChainTransition
 
 
 @dataclass(frozen=True)
-class MarkovChainAggregator(PairwiseAggregator):
+class MarkovChainAggregator(PairwiseAggregator, method=AggregationMethod.MARKOV_CHAIN):
     """
     Markov chain aggregation: the long-run share of a random walk toward better items.
 

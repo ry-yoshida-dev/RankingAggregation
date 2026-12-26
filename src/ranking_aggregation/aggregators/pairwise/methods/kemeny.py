@@ -9,11 +9,12 @@ from scipy.optimize import Bounds, LinearConstraint, OptimizeResult, milp
 from scipy.sparse import coo_array
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PairwiseAggregator
 
 
 @dataclass(frozen=True)
-class KemenyAggregator(PairwiseAggregator):
+class KemenyAggregator(PairwiseAggregator, method=AggregationMethod.KEMENY):
     """
     Kemeny-Young method: the order that disagrees least with the rankings.
 

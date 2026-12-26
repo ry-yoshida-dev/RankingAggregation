@@ -6,11 +6,12 @@ from array_type import BoolArray, Float64Array, Int64Array
 from scipy.optimize import linear_sum_assignment
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PositionalAggregator
 
 
 @dataclass(frozen=True)
-class FootruleAggregator(PositionalAggregator):
+class FootruleAggregator(PositionalAggregator, method=AggregationMethod.FOOTRULE):
     """
     Footrule-optimal aggregation: the order with the least total position change.
 

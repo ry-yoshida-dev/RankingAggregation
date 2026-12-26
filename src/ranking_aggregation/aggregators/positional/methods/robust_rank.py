@@ -6,11 +6,12 @@ from array_type import BoolArray, Float64Array, Int64Array
 from scipy import stats
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PositionalAggregator
 
 
 @dataclass(frozen=True)
-class RobustRankAggregator(PositionalAggregator):
+class RobustRankAggregator(PositionalAggregator, method=AggregationMethod.ROBUST_RANK):
     """
     Robust rank aggregation (RRA): how unlikely an item's positions are by chance.
 

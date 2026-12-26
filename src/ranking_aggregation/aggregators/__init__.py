@@ -1,4 +1,6 @@
 from .aggregator import RankingAggregator
+from .method import AggregationMethod
+from .method_config import AggregationMethodConfig
 from .pairwise import (
     CopelandAggregator,
     DefeatStrength,
@@ -22,6 +24,8 @@ from .positional import (
 from .probabilistic import BradleyTerryAggregator, PlackettLuceAggregator, ProbabilisticAggregator
 
 __all__ = [
+    "AggregationMethod",
+    "AggregationMethodConfig",
     "BordaAggregator",
     "BradleyTerryAggregator",
     "CopelandAggregator",

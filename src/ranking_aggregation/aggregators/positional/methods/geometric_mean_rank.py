@@ -5,11 +5,14 @@ import numpy as np
 from array_type import Float64Array
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PositionalAggregator
 
 
 @dataclass(frozen=True)
-class GeometricMeanRankAggregator(PositionalAggregator):
+class GeometricMeanRankAggregator(
+    PositionalAggregator, method=AggregationMethod.GEOMETRIC_MEAN_RANK
+):
     """
     Weighted geometric mean of the positions of each item.
 

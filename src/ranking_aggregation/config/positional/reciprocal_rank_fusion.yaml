@@ -1,0 +1,3 @@
+method: ReciprocalRankFusion
+parameters:
+  offset: 60.0

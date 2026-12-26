@@ -6,11 +6,14 @@ from array_type import Float64Array
 from parameter_validator import ParameterValidator
 
 from ....rankings import ScoreDirection
+from ...method import AggregationMethod
 from ..aggregator import PositionalAggregator
 
 
 @dataclass(frozen=True)
-class ReciprocalRankFusionAggregator(PositionalAggregator):
+class ReciprocalRankFusionAggregator(
+    PositionalAggregator, method=AggregationMethod.RECIPROCAL_RANK_FUSION
+):
     """
     Reciprocal rank fusion (RRF): the weighted sum of ``1 / (offset + position)``.
 
