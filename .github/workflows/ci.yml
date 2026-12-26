@@ -36,7 +36,7 @@ jobs:
       - run: >-
           echo dataclass-initializer
       - run: >-
-          uv pip install --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/ --exclude-newer-package array-type=false --exclude-newer-package dataclass-initializer=false --exclude-newer-package dictconfig-handler=false --exclude-newer-package parameter-validator=false
+          uv pip install --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/ --exclude-newer-package array-type=false --exclude-newer-package dataclass-initializer=false --exclude-newer-package dictconfig-handler=false --exclude-newer-package parameter-validator=false --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/ --exclude-newer-package array-type=false --exclude-newer-package dataclass-initializer=false --exclude-newer-package dictconfig-handler=false --exclude-newer-package parameter-validator=false
           --exclude-newer "7 days"
           --editable .
           "numpy==2.2.*"
