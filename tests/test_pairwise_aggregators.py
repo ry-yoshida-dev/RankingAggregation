@@ -10,12 +10,12 @@ from ranking_aggregation import (
     MarkovChainAggregator,
     MarkovChainTransition,
     MissingItems,
+    PairwiseAggregator,
     RankedPairsAggregator,
     RankingDistance,
     RankingProfile,
     SchulzeAggregator,
 )
-from ranking_aggregation.pairwise_aggregator import PairwiseAggregator
 
 from .helpers import (
     CHATTANOOGA,

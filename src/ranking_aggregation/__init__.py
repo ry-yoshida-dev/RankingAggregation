@@ -1,29 +1,33 @@
-from .aggregated_ranking import AggregatedRanking
-from .aggregator import RankingAggregator
-from .options import DefeatStrength, MarkovChainTransition, MissingItems, ScoreDirection
-from .pairwise_aggregator import PairwiseAggregator
-from .pairwise_aggregators import (
-    CopelandAggregator,
-    KemenyAggregator,
-    MarkovChainAggregator,
-    RankedPairsAggregator,
-    SchulzeAggregator,
-)
-from .positional_aggregator import PositionalAggregator
-from .positional_aggregators import (
+from .aggregators import (
     BordaAggregator,
+    BradleyTerryAggregator,
+    CopelandAggregator,
+    DefeatStrength,
     FootruleAggregator,
     GeometricMeanRankAggregator,
+    KemenyAggregator,
+    MarkovChainAggregator,
+    MarkovChainTransition,
     MeanRankAggregator,
     MedianRankAggregator,
+    PairwiseAggregator,
+    PlackettLuceAggregator,
+    PositionalAggregator,
+    ProbabilisticAggregator,
+    RankedPairsAggregator,
+    RankingAggregator,
     ReciprocalRankFusionAggregator,
     RobustRankAggregator,
+    SchulzeAggregator,
 )
-from .probabilistic_aggregator import ProbabilisticAggregator
-from .probabilistic_aggregators import BradleyTerryAggregator, PlackettLuceAggregator
-from .profile import RankingProfile
-from .ranking import Ranking
-from .ranking_distance import RankingDistance
+from .rankings import (
+    AggregatedRanking,
+    MissingItems,
+    Ranking,
+    RankingDistance,
+    RankingProfile,
+    ScoreDirection,
+)
 
 __all__ = [
     "AggregatedRanking",

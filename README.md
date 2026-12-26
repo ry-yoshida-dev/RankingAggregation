@@ -6,9 +6,9 @@ RankingAggregation (`ranking_aggregation`) combines several rankings of the same
 
 | Family | Basis | Methods |
 | --- | --- | --- |
-| [Positional](src/ranking_aggregation/positional_aggregators/README.md) | The positions each ranking gives an item | Borda count, mean rank, median rank, geometric mean rank, reciprocal rank fusion, robust rank aggregation, footrule-optimal aggregation |
-| [Pairwise](src/ranking_aggregation/pairwise_aggregators/README.md) | How often the rankings prefer one item to another | Copeland, Schulze, ranked pairs, Kemeny-Young, Markov chain |
-| [Probabilistic](src/ranking_aggregation/probabilistic_aggregators/README.md) | Item strengths fitted to a model of the rankings | Bradley-Terry, Plackett-Luce |
+| [Positional](src/ranking_aggregation/aggregators/positional/methods/README.md) | The positions each ranking gives an item | Borda count, mean rank, median rank, geometric mean rank, reciprocal rank fusion, robust rank aggregation, footrule-optimal aggregation |
+| [Pairwise](src/ranking_aggregation/aggregators/pairwise/methods/README.md) | How often the rankings prefer one item to another | Copeland, Schulze, ranked pairs, Kemeny-Young, Markov chain |
+| [Probabilistic](src/ranking_aggregation/aggregators/probabilistic/methods/README.md) | Item strengths fitted to a model of the rankings | Bradley-Terry, Plackett-Luce |
 
 ## Installation
 
