@@ -4,12 +4,12 @@ from typing import override
 
 import numpy as np
 from array_type import BoolArray, Float64Array, Int64Array
+from parameter_validator import ParameterValidator
 from scipy.optimize import Bounds, LinearConstraint, OptimizeResult, milp
 from scipy.sparse import coo_array
 
 from ..options import ScoreDirection
 from ..pairwise_aggregator import PairwiseAggregator
-from ..parameter_validator import ParameterValidator
 
 
 @dataclass(frozen=True)

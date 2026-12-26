@@ -3,10 +3,10 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 
 from ..options import ScoreDirection
 from ..pairwise_aggregator import PairwiseAggregator
-from ..parameter_validator import ParameterValidator
 
 
 @dataclass(frozen=True)

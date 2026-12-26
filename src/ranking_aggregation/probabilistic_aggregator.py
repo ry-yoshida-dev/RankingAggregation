@@ -6,12 +6,12 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import optimize
 from scipy.optimize import OptimizeResult
 
 from .aggregator import RankingAggregator
 from .options import ScoreDirection
-from .parameter_validator import ParameterValidator
 from .profile import RankingProfile
 from .strength_likelihood import StrengthLikelihood
 

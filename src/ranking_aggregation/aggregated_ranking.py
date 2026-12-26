@@ -4,9 +4,9 @@ from functools import cached_property
 
 import numpy as np
 from array_type import Float64Array, Int64Array
+from parameter_validator import ParameterValidator
 
 from .options import ScoreDirection
-from .parameter_validator import ParameterValidator
 from .ranking import Ranking
 from .text_table import TextTable
 
@@ -196,13 +196,14 @@ class AggregatedRanking[T: Hashable]:
 
         Raises
         ------
+        TypeError
+            If limit is neither None nor an integer.
         ValueError
             If limit is not positive.
         """
-        if limit is not None:
-            ParameterValidator.require_integers(limit=limit)
-            if limit <= 0:
-                raise ValueError("limit must be greater than 0 when set")
+        ParameterValidator.require_integers(limit=limit)
+        if limit is not None and limit <= 0:
+            raise ValueError("limit must be greater than 0 when set")
         places: list[int] = []
         start: int = 1
         for group in self.to_ranking().groups:

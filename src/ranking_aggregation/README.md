@@ -8,7 +8,6 @@ Rankings, the weighted profile that aggregators take, the aggregated result, and
 
 | Component | Description |
 |-----------|-------------|
-| [parameter_validator.py](./parameter_validator.py) | `ParameterValidator`, runtime checks of aggregator options. |
 | [text_table.py](./text_table.py) | `TextTable`, plain text rendering of results. |
 | [options/](./options/README.md) | Enumerations that profiles, results, and aggregators take as options. |
 | [ranking.py](./ranking.py) | `Ranking`, an order of items with ties. |

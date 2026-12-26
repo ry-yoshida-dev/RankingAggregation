@@ -3,10 +3,10 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 
 from ..options import MarkovChainTransition, ScoreDirection
 from ..pairwise_aggregator import PairwiseAggregator
-from ..parameter_validator import ParameterValidator
 
 
 @dataclass(frozen=True)
@@ -32,7 +32,8 @@ class MarkovChainAggregator(PairwiseAggregator):
     Raises
     ------
     TypeError
-        If damping is not a real number.
+        If transition is not a MarkovChainTransition or damping is not a real
+        number.
     ValueError
         If damping is outside (0, 1]; when aggregating, if the stationary
         distribution is not unique.
@@ -45,6 +46,7 @@ class MarkovChainAggregator(PairwiseAggregator):
     direction = ScoreDirection.HIGHER_IS_BETTER
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_instances(MarkovChainTransition, transition=self.transition)
         ParameterValidator.require_finite_numbers(damping=self.damping)
         if not 0 < self.damping <= 1:
             raise ValueError("damping must be in (0, 1]")

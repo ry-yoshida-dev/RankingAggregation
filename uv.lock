@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-15T02:36:32.133372Z"
+exclude-newer = "2026-12-19T11:41:27.732667Z"
 exclude-newer-span = "P7D"
 
 [[package]]
@@ -408,6 +408,14 @@ wheels = [
 ]
 
 [[package]]
+name = "parameter-validator"
+version = "0.1.0"
+source = { git = "https://github.com/ry-yoshida-dev/ParameterValidator.git?rev=21143f0b95d4d01dd8096bd77833de6ef384c52d#21143f0b95d4d01dd8096bd77833de6ef384c52d" }
+dependencies = [
+    { name = "numpy" },
+]
+
+[[package]]
 name = "pathspec"
 version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
@@ -457,6 +465,7 @@ source = { editable = "." }
 dependencies = [
     { name = "array-type" },
     { name = "numpy" },
+    { name = "parameter-validator" },
     { name = "scipy" },
 ]
 
@@ -473,6 +482,7 @@ dev = [
 requires-dist = [
     { name = "array-type", git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=9000dfb88da405c2bff976895afdfff6a76096b4" },
     { name = "numpy", specifier = ">=2.2" },
+    { name = "parameter-validator", git = "https://github.com/ry-yoshida-dev/ParameterValidator.git?rev=21143f0b95d4d01dd8096bd77833de6ef384c52d" },
     { name = "scipy", specifier = ">=1.16" },
 ]
 

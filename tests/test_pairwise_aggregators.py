@@ -1,3 +1,5 @@
+from typing import cast
+
 import numpy as np
 import pytest
 
@@ -118,3 +120,14 @@ def test_invalid_options_are_rejected() -> None:
         MarkovChainAggregator(damping=0.0)
     with pytest.raises(ValueError, match="time_limit"):
         KemenyAggregator(time_limit=0.0)
+
+
+def test_options_of_the_wrong_type_are_rejected() -> None:
+    with pytest.raises(TypeError, match="strength"):
+        SchulzeAggregator(strength=cast(DefeatStrength, "margin"))
+    with pytest.raises(TypeError, match="strength"):
+        RankedPairsAggregator(strength=cast(DefeatStrength, "margin"))
+    with pytest.raises(TypeError, match="transition"):
+        MarkovChainAggregator(transition=cast(MarkovChainTransition, "majority"))
+    with pytest.raises(TypeError, match="tie_points"):
+        CopelandAggregator(tie_points=cast(float, True))

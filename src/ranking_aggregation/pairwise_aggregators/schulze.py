@@ -3,6 +3,7 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 
 from ..options import DefeatStrength, ScoreDirection
 from ..pairwise_aggregator import PairwiseAggregator
@@ -23,12 +24,20 @@ class SchulzeAggregator(PairwiseAggregator):
     ----------
     strength : DefeatStrength
         How strong a single defeat is.
+
+    Raises
+    ------
+    TypeError
+        If strength is not a DefeatStrength.
     """
 
     strength: DefeatStrength = DefeatStrength.WINNING_VOTES
 
     measure = "items beaten"
     direction = ScoreDirection.HIGHER_IS_BETTER
+
+    def __post_init__(self) -> None:
+        ParameterValidator.require_instances(DefeatStrength, strength=self.strength)
 
     @override
     def _score_preferences(self, preferences: Float64Array, total_weight: float) -> Float64Array:
